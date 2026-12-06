@@ -527,16 +527,15 @@
       themeLabelEl.textContent = isDark ? 'Claro' : 'Oscuro';
     }
 
-    let initialDark = false;
-    try {
-    let initialDark = true;
-    try {
-      const savedTheme = localStorage.getItem('escudo-digital-theme');
-      initialDark = savedTheme ? savedTheme === 'dark' : true;
-    } catch (error) {
-      initialDark = true;
-    }
-    applyTheme(initialDark);
+     let initialDark = true;
+ try {
+   const savedTheme = localStorage.getItem('escudo-digital-theme');
+   initialDark = savedTheme ? savedTheme === 'dark' : true;
+ } catch (error) {
+   initialDark = true;
+ }
+ applyTheme(initialDark);
+
 
     themeToggleBtn.addEventListener('click', () => {
       const nextDark = !document.documentElement.classList.contains('dark');
